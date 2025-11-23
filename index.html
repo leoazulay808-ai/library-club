@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Library Club</title>
+
+<!-- חיבור ל־CSS החדש -->
+<link rel="stylesheet" href="style.css">
+
+<script>
+let managers = ["ליאו אזולאי","אלה בר","ריף טנא"];
+let users = ["משפחה"];
+let books = [];
+for(let i=1;i<=50;i++){ books.push("ספר דמו "+i+" (ID"+i+")"); }
+
+function showAlert(msg){ alert(msg); }
+
+function downloadLibrary(){ showAlert("דמו: הספרייה הדיגיטלית פתוחה!"); }
+function addBook(){ showAlert("דמו: הוספת ספר"); }
+function deleteBook(){ showAlert("דמו: מחיקת ספר"); }
+function manageUsers(){ showAlert("דמו: ניהול משתמשים"); }
+
+function showBooks(){
+    let container = document.getElementById("books");
+    container.innerHTML = "<h2>ספרים לדמו:</h2>";
+    books.forEach(b=>{
+        container.innerHTML += "<div class='book'>"+b+"</div>";
+    });
+}
+
+window.onload = showBooks;
+</script>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Library Club - ספרייה דיגיטלית</h1>
+
+<h2>מנהלים:</h2>
+<ul>
+<li>ליאו אזולאי</li>
+<li>אלה בר</li>
+<li>ריף טנא</li>
+</ul>
+
+<h2>משתמשים רגילים:</h2>
+<ul>
+<li>משפחה</li>
+</ul>
+
+<div class="actions">
+<a class="button" onclick="downloadLibrary()">📥 הורד ספרייה דיגיטלית</a><br>
+<a class="button" onclick="addBook()">➕ הוסף ספר</a><br>
+<a class="button" onclick="deleteBook()">🗑️ מחק ספר</a><br>
+<a class="button" onclick="manageUsers()">👤 ניהול משתמשים</a>
+</div>
+
+<div id="books"></div>
+
+</div>
+</body>
+</html>
